@@ -325,7 +325,7 @@ function receiptText(cust) {
     "✅ Buyurtmani tasdiqlash uchun",
     `qo'ng'iroq qilamiz: ${cust.phone}`,
     "",
-    "🍔 Safoo Burger · 24/7",
+    "🍔 Safoo Burger · 00:90-23:00/7",
     `☎️ ${CONFIG.PHONE_DISPLAY}`
   );
   return lines.join("\n");
@@ -357,18 +357,16 @@ $("#orderBtn").addEventListener("click", () => {
     return;
   }
 
-  // 2-REJIM: Telegram'ning ulashish oynasi.
-  // MUHIM: t.me/username?text=... shaxsiy akkauntlarda ISHLAMAYDI —
-  // Telegram matnni faqat share oynasida yoki botlarda to'ldiradi.
-  // Shuning uchun share/url ishlatiladi: matn tayyor holda keladi,
-  // mijoz chatni tanlab «Yuborish»ni bosadi.
-  const url = `https://t.me/share/url?url=${encodeURIComponent(receipt)}`;
-
-  // Zaxira sifatida nusxalab qo'yamiz (await'siz — bloklanmasligi uchun)
+  // 2-REJIM: to'g'ridan-to'g'ri @Afzalek (CONFIG.TELEGRAM) profiliga o'tkazamiz.
+  // MUHIM: Telegram xavfsizlik sababli shaxsiy chatga matnni URL orqali
+  // oldindan to'ldirishga ruxsat bermaydi — shuning uchun chekni clipboard'ga
+  // nusxalab, to'g'ridan-to'g'ri Afzalek bilan chatni ochamiz; mijoz shunchaki
+  // joylab (paste) «Yuborish»ni bosadi.
   try { navigator.clipboard?.writeText(receipt); } catch (e) { /* eski brauzer */ }
+  toast("📋 Chek nusxalandi — Telegram ochilyapti, joylab yuboring");
 
   // location.href — window.open'dan farqli, mobil brauzerlar bloklamaydi
-  window.location.href = url;
+  window.location.href = `https://t.me/${CONFIG.TELEGRAM}`;
 });
 
 // Bot orqali to'g'ridan-to'g'ri yuborish
